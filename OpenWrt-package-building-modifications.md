@@ -3,26 +3,25 @@ package (similar to Debians .deb files), you have to build an OpenWRT image.
 To build the firmware you need a Unix console to enter commands into.
 
 Install the dependencies of the build environment (Debian/Ubuntu):
-<pre>
-sudo apt-get install git subversion g++ libncurses5-dev gawk zlib1g-dev build-essential
-</pre>
+
+    sudo apt-get install subversion g++ zlib1g-dev build-essential
+    sudo apt-get install git libncurses5-dev gawk gettext unzip file
 
 Build Commands:
-<pre>
-git clone git://git.openwrt.org/14.07/openwrt.git
-cd openwrt
 
-./scripts/feeds update -a
-./scripts/feeds install -a
-./scripts/feeds uninstall nodogsplash
-
-git clone git://github.com/nodogsplash/nodogsplash.git
-cp -rf nodogsplash/openwrt/nodogsplash package/
-rm -rf nodogsplash/
-
-make defconfig
-make menuconfig
-</pre>
+    git clone git://git.openwrt.org/14.07/openwrt.git
+    cd openwrt
+    
+    ./scripts/feeds update -a
+    ./scripts/feeds install -a
+    ./scripts/feeds uninstall nodogsplash
+    
+    https://github.com/openwrt-routing/packages.git
+    cp -rf packages/nodogsplash/ package/
+    rm -rf packages/
+    
+    make defconfig
+    make menuconfig
 
 At this point select the appropiate "Target System" and "Target Profile"
 depending on what target chipset/router you want to build for.
@@ -30,9 +29,7 @@ Now select the NoDogSplash package in "Network ---> Captive Portals".
 
 Now compile/build everything:
 
-<pre>
-make
-</pre>
+    make
 
 The images and all *.ipk packages are now inside the bin/ folder.
 You can install the NoDogSplash .ipk using "opkg install &lt;ipkg-file&gt;"
