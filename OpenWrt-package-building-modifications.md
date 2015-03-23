@@ -16,7 +16,7 @@ Build Commands:
     ./scripts/feeds install -a
     ./scripts/feeds uninstall nodogsplash
     
-    https://github.com/openwrt-routing/packages.git
+    git clone https://github.com/openwrt-routing/packages.git
     cp -rf packages/nodogsplash/ package/
     rm -rf packages/
     
