@@ -11,7 +11,7 @@ Also a useful link: https://wiki.openwrt.org/doc/howto/sqm
 * **Does NDS support IPv6**  
   Not yet. Basic support was added but not yet tested.
 * **Why do I get a long delay on some clients before the splash page is served?**
-Most devices these days are dual stack ipv4/ipv6, and OpenWrt by default has DHCPv6-Service enabled.
+  Most devices these days are dual stack ipv4/ipv6, and OpenWrt by default has DHCPv6-Service enabled.
 Devices will therefore prefer ipv6, getting a dhcp address from the router. However they then get no response from the connection. After some seconds, depending on the device OS version, the device will fall back to ipv4 and retry its captive portal detection and eventually receive the splash page.
 Until NodogSplash supports IPv6 the solution is to disable the OpenWrt DHCPv6-Service.
 Luci/network/interfaces.
