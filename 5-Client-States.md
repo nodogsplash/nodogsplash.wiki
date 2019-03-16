@@ -1,6 +1,4 @@
-# client states
-
-A client can have one of 4 states
+**A client can have one of 4 states**
 * **authenticated**
 * **preauthenticated**
 * _blocked_
@@ -25,6 +23,7 @@ _trusted_ means it gets direct internet without any splashpage.
 ## How can a client gets deauthenticated?
 
 * admin used _ndsctl_ utility to manual deauthenticate the user
-* client was idle for **clientidletimeout**
-* client was connected for **clientforceout**
-* user itself used deauthenticate url
+* client was idle for the  **idle timeout interval**
+* client was connected for the **force timeout interval**
+* client itself used the deauthenticate url
+* NDS was restarted
