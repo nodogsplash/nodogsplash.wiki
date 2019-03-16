@@ -1,4 +1,4 @@
-When ready to do a release, update the following:
+When ready to do a release, do the following:
 
 1. conf.h - update version number and copyright eg current year
 2. Changelog - list changes
@@ -11,3 +11,5 @@ When ready to do a release, update the following:
 9. Github - Create Pull Request and Merge to master
 10. Github proceed to "Draft New Release"
 11. Github tag release as eg. v3.3.0 (remembering the leading "v"") (or use git tag -a v3.3.0 -m "nodogsplash release 3.3.0 " and git push --tags.)
+12. In your local repository, make a new branch called "stable"
+13. Push branch "stable" to origin, overwriting the existing "stable". Branch stable is the source for the readthedocs stable documentation at https://nodogsplashdocs.readthedocs.io/en/stable/
