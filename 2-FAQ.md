@@ -23,6 +23,15 @@ Select IPv6 settings.
 Change both Router Advertisement-Service and DHCPv6-Service to disabled.
 Click Save and Apply.
 
+* **What is FAS?**  
+  FAS is Forward Authentication Service. FAS allows custom dynamic web pages to be served for authentication.  
+  FAS configuration consists of "hooks" to these dynamic web pages, somewhere on a separate web server. This server can be on the same device as NDS, on another device on the local network, or on an Internet web hosting service. The custom FAS code is usually written in PHP, but can be any scripting language that the web server supports.   
+
+* **What is PreAuth?**  
+  PreAuth is a special case of FAS. PreAuth uses Nodogsplash's own Web server to serve custom dynamic web pages.  
+  Preauth code can be written in any scripting language supported on the device, such as BASH, PHP-cli, Python etc. It could also be a compiled application program.  
+  In addition, PreAuth also has the advantage of not requiring the resources of a separate Web server, very useful on devices with limited RAM and Flash memory. 
+
 * **What is the difference between Nodogsplash authentication and FAS authentication?**  
   NDS authentication is the process that NDS uses to allow a client device to access the Internet through the Firewall.  
   In contrast, FAS provides a process of "_Credential Verification_", after which FAS, if the verification process is successful, passes the client token to NDS for access to the Internet to be granted.
