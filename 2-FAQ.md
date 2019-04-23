@@ -1,10 +1,14 @@
 #FAQ
 
 * **What is NoDogSplash (NDS)?**  
-  NDS shows a special site (called splash page) when a client tries to access the Internet. Usually the client needs first to click on some button before being redirected to the actually destination page.
-* **Why does traffic shaping does not work?**  
-  The recent Linux kernels no longer support imq.
-  The original pre version 1 feature has been broken since OpenWrt 12.09 (Attitude Adjustment), because the IMQ (Intermediate queueing device) is no longer supported. **Pull Requests are welcome!** However the OpenWrt package, SQM Scripts (Smart Queue Management), is fully compatible with Nodogsplash and if configured to operate on the Nodogsplash interface (br-lan by default) will provide efficient IP connection based traffic control to ensure fair usage of available bandwidth. A useful link: https://wiki.openwrt.org/doc/howto/sqm
+  NDS shows a special site (called splash page) when a client tries to access the Internet.  
+  Usually the client needs to use the splash page to authenticate in some way before being granted access to the Internet.  
+
+* **Why does Nodogsplash not have built in traffic shaping?**  
+  It used to, but recent Linux kernels no longer support IMQ (Intermediate queueing device).  
+  The original pre version 1 feature has been broken since OpenWrt 12.09 (Attitude Adjustment).  
+  **Pull Requests are welcome!**  
+  However the OpenWrt package, SQM Scripts (Smart Queue Management), is fully compatible with Nodogsplash and if configured to operate on the Nodogsplash interface (br-lan by default) will provide efficient IP connection based traffic control to ensure fair usage of available bandwidth. A useful link: https://wiki.openwrt.org/doc/howto/sqm
 
 * **Why does NDS not work when there is no Internet? (..and how to fix it)**  
   Your Browser first needs to resolve to some IP address (via DNS) to make the actual HTTP request that can be intercepted by NDS. A solution is to run a DNS server along with NDS that returns a fake IP address when no Internet is present. For dnsmasq (e.g. on OpenWrt), you can use the address=/#/1.2.3.4/ setting in /etc/dnsmasq.conf, or use a [dedicated solution](https://github.com/opentechinstitute/commotion-dnsproxy).
@@ -29,8 +33,13 @@ Click Save and Apply.
 
 * **What is PreAuth?**  
   PreAuth is a special case of FAS. PreAuth uses Nodogsplash's own Web server to serve custom dynamic web pages.  
-  Preauth code can be written in any scripting language supported on the device, such as BASH, PHP-cli, Python etc. It could also be a compiled application program.  
+  PreAuth code can be written in any scripting language supported on the device, such as BASH, PHP-cli, Python etc. It could also be a compiled application program.  
   In addition, PreAuth also has the advantage of not requiring the resources of a separate Web server, very useful on devices with limited RAM and Flash memory. 
+
+* **What is BinAuth?**  
+  BinAuth is a means of executing a script for post Nodogsplash authentication processing. It can be used with all types of FAS configurations or with the basic NDS splash page.  
+  It is able to set individual client session timeout intervals and can be passed client credentials for validation.  
+  BinAuth code can be written in any scripting language supported on the device, such as BASH, PHP-cli, Python etc. It could also be a compiled application program.
 
 * **What is the difference between Nodogsplash authentication and FAS authentication?**  
   NDS authentication is the process that NDS uses to allow a client device to access the Internet through the Firewall.  
