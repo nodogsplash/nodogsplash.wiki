@@ -32,7 +32,7 @@ Click Save and Apply.
   FAS configuration consists of "hooks" to these dynamic web pages, somewhere on a separate web server. This server can be on the same device as NDS, on another device on the local network, or on an Internet web hosting service. The custom FAS code is usually written in PHP, but can be any scripting language that the web server supports.   
 
 * **What is PreAuth?**  
-  PreAuth is a special case of FAS. PreAuth uses Nodogsplash's own Web server to serve custom dynamic web pages.  
+  PreAuth is a special implementation of FAS. PreAuth uses Nodogsplash's own Web server to serve custom dynamic web pages.  
   PreAuth code can be written in any scripting language supported on the device, such as BASH, PHP-cli, Python etc. It could also be a compiled application program.  
   In addition, PreAuth also has the advantage of not requiring the resources of a separate Web server, very useful on devices with limited RAM and Flash memory. 
 
