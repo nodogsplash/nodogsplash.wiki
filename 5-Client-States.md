@@ -5,7 +5,7 @@
 * _trusted_
 
 A client is determed by the MAC address. So every MAC address maps to an client entry.
-These states are also used by the firewall to mark all pakets of a client.
+These states are also used by the firewall to mark all the packets of a client.
 
 ## authenticated and preauthenticated
 There are two main states in nodogsplash - **authenticated** and **preauthenticated**. Most clients fall into these 2 states.
