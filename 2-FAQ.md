@@ -1,4 +1,4 @@
-#FAQ
+# FAQ
 
 * **What is NoDogSplash (NDS)?**  
   NDS shows a special site (called splash page) when a client tries to access the Internet.  
