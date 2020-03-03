@@ -1,8 +1,12 @@
 # FAQ
 
-* **What is NoDogSplash (NDS)?**  
+* **What is NoDogSplash (NDS)?**
   NDS shows a special site (called splash page) when a client tries to access the Internet.  
-  Usually the client needs to use the splash page to authenticate in some way before being granted access to the Internet.  
+  Usually the client needs to use the splash page to authenticate in some way before being granted access to the Internet.
+
+* **Where can I find the documentation?**
+ The full documentation can be found at:
+ [https://nodogsplashdocs.readthedocs.io](https://nodogsplashdocs.readthedocs.io)
 
 * **Why does Nodogsplash not have built in traffic shaping?**  
   It used to, but recent Linux kernels no longer support IMQ (Intermediate queueing device).  
